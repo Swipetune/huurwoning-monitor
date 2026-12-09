@@ -33,3 +33,24 @@ def maak_tabellen():
     verbinding.close()
     
 
+
+
+def vul_voorbeelden():
+    woningen = [
+        ("Kortrijksestraat 12, Brugge", 850, 65, "interesse"),
+        ("Stationsplein 4, Kortrijk", 720, 48, "bezocht"),
+        ("Veldstraat 87, Gent", 990, 80, "afgewezen"),
+        ("Lange Nieuwstraat 3, Roeselare", 650, 55, "interesse"),
+    ]
+    bezichtigingen = [
+        (2, "2026-12-05", "Lichte keuken, weinig opbergruimte"),
+        (3, "2026-12-07", "Te duur voor de grootte"),
+    ]
+    verbinding = sqlite3.connect(DB_PAD)
+    cursor = verbinding.cursor()
+    for woning in woningen:
+        cursor.execute("INSERT INTO woningen (adres, prijs, m2, status) VALUES (?, ?, ?, ?)", woning)
+    for bezichtiging in bezichtigingen:
+        cursor.execute("INSERT INTO bezichtigingen (woning_id, datum, notitie) VALUES (?, ?, ?)", bezichtiging)
+    verbinding.commit()
+    verbinding.close()
