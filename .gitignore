@@ -1,0 +1,11 @@
+# Bestanden die Python zelf maakt
+__pycache__/
+# De virtuele omgeving
+.venv/
+# De database en het rapport
+*.db
+*.csv
+# Het instellingenbestand
+settings.py
+# Bestanden van macOS
+.DS_Store
