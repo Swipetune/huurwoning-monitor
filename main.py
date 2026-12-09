@@ -7,6 +7,13 @@ Created on Wed Dec  9 14:19:14 2026
 """
 
 from data.database import maak_tabellen
+from ui.menu import start
 
-maak_tabellen()
-print("Tabellen klaar.")
+
+def main():
+    maak_tabellen()
+    start()
+
+
+if __name__ == "__main__":
+    main()
